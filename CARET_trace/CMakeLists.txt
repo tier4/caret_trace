@@ -66,7 +66,18 @@ ament_target_dependencies(caret
   LTTngUST)
 
 ament_export_targets(export_caret_trace HAS_LIBRARY_TARGET)
-ament_export_dependencies(rclcpp LTTngUST)
+ament_export_dependencies(
+  rclcpp
+  rcl
+  rmw
+  rmw_implementation
+  rcpputils
+  std_msgs
+  caret_msgs
+  rmw_fastrtps_shared_cpp
+  CycloneDDS
+  fastrtps
+  LTTngUST)
 
 target_link_libraries(caret CycloneDDS::ddsc fastrtps uuid)
 
@@ -84,7 +95,6 @@ install(
   LIBRARY DESTINATION lib
   ARCHIVE DESTINATION lib
   RUNTIME DESTINATION bin
-  INCLUDES DESTINATION include
 )
 
 if(BUILD_TESTING)
