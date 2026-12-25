@@ -1,4 +1,3 @@
-find_package(ament_cmake_gtest REQUIRED)
 find_package(ament_cmake_gmock REQUIRED)
 find_package(LTTngUST REQUIRED)
 
